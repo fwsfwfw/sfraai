@@ -1,0 +1,8 @@
+{
+  "name": "ספרא AI",
+  "description": "ספרא - מנוע בינה מלאכותית תורנית לניתוח סוגיות וחיפוש מקורות מדויקים בספריית ספריא (Sefaria).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

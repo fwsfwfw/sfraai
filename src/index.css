@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Rubik:ital,wght@0,300..900;1,300..900&family=Noto+Rashi+Hebrew:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Assistant", "Rubik", "Google Sans Flex", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-pnina: "Pnina", "Assistant", sans-serif;
+  --font-sbl-hbrw: "SBL_Hbrw", serif;
+  --font-vilna: "Vilna", "Assistant", serif;
+  --font-rashi: "Rashi", "Noto Rashi Hebrew", serif;
+}
+
+/* Custom Hebrew Fonts for Sefaria Source Viewer */
+@font-face {
+    font-family: 'Pnina';
+    src: url('https://www.sefaria.org/static/fonts/TaameyFrankCLM-Medium.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'SBL_Hbrw';
+    src: url('/SBL_Hbrw.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Vilna';
+    src: url('/vilna.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Rashi';
+    src: url('/RASHI.TTF') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Ensure proper shaping for Hebrew niqqud and taamim */
+.font-pnina, .font-vilna, .font-rashi, .font-sbl-hbrw {
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  font-variant-ligatures: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.font-rashi {
+  font-optical-sizing: auto;
+}
+
+/* Custom scrollbar to look like Gemini's clean, thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Smooth breathing pulse for loading/sparkle indicators */
+@keyframes soft-pulse {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes dot-wave {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  25% { transform: translateY(-4px); opacity: 1; }
+  50% { transform: translateY(0); opacity: 0.5; }
+}
+
+.animate-dot-wave {
+  animation: dot-wave 1s infinite ease-in-out;
+}
+
+/* Book Loader from Uiverse.io by vk-uiux */
+.book-loader {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  perspective: 25px;
+}
+
+.book-loader div {
+  width: 100%;
+  height: 100%;
+  background: #2f3545;
+  position: absolute;
+  left: 50%;
+  transform-origin: left;
+  animation: book-loader-anim 2s infinite;
+  border-radius: 1px;
+}
+
+.book-loader div:nth-child(1) { animation-delay: 0.15s; }
+.book-loader div:nth-child(2) { animation-delay: 0.3s; }
+.book-loader div:nth-child(3) { animation-delay: 0.45s; }
+.book-loader div:nth-child(4) { animation-delay: 0.6s; }
+.book-loader div:nth-child(5) { animation-delay: 0.75s; }
+
+@keyframes book-loader-anim {
+  0% {
+    transform: rotateY(0deg);
+  }
+  50%, 80% {
+    transform: rotateY(-180deg);
+  }
+  90%, 100% {
+    opacity: 0;
+    transform: rotateY(-180deg);
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 2s infinite ease-in-out;
+}
